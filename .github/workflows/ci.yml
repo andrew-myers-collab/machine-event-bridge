@@ -30,7 +30,8 @@ jobs:
         run: go run ./cmd/demo 2>&1 | tee demo-output.txt
       - name: Check demo saw no write requests
         shell: bash
-        run: grep -q "write requests seen by device: 0" demo-output.txt
+        run: |
+          grep -q "write requests seen by device: 0" demo-output.txt
       - uses: actions/upload-artifact@v4
         with:
           name: demo-output-${{ matrix.os }}
