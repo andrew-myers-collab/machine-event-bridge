@@ -1,5 +1,7 @@
 # machine-event-bridge
 
+[![ci](https://github.com/andrew-myers-collab/machine-event-bridge/actions/workflows/ci.yml/badge.svg)](https://github.com/andrew-myers-collab/machine-event-bridge/actions/workflows/ci.yml)
+
 ## Problem
 
 Many machines show their state only as Modbus TCP registers. Downstream systems want events such as "count changed" or "machine went offline", not raw polls. This bridge polls Modbus TCP registers with a read-only client written on the Go standard library. It turns value changes into JSON events and posts them to an HTTP intake. The intake contract is the same as the sibling project `event-relay-go`. Failed deliveries retry with backoff and then go to a dead-letter file that you can replay.
