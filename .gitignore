@@ -1,0 +1,17 @@
+# Build output
+/bridge
+/demo
+*.exe
+*.test
+*.out
+
+# Runtime files
+data/
+*.jsonl
+demo-output.txt
+
+# Editors and OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db

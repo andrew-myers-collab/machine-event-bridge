@@ -1,0 +1,37 @@
+{
+  "intake_url": "http://127.0.0.1:8080/events",
+  "poll_interval": "1s",
+  "request_timeout": "5s",
+  "max_attempts": 5,
+  "retry_base": "200ms",
+  "retry_max": "10s",
+  "max_queue": 10000,
+  "dead_letter_file": "data/dead.jsonl",
+  "offline_after": 3,
+  "emit_initial": true,
+  "devices": [
+    {
+      "name": "DEMO-PRESS-01",
+      "address": "127.0.0.1:5020",
+      "unit_id": 1,
+      "timeout": "2s",
+      "points": [
+        {"name": "cycle_count", "table": "holding", "address": 0, "type": "uint32", "word_order": "big"},
+        {"name": "bad_point", "table": "holding", "address": 4, "type": "uint16"},
+        {"name": "running", "table": "coil", "address": 0, "type": "bool"},
+        {"name": "temperature_c", "table": "input", "address": 10, "type": "int16", "scale": 0.1, "deadband": 0.5}
+      ]
+    },
+    {
+      "name": "DEMO-PRESS-02",
+      "address": "127.0.0.1:5021",
+      "unit_id": 1,
+      "timeout": "2s",
+      "points": [
+        {"name": "cycle_count", "table": "holding", "address": 0, "type": "uint32", "word_order": "big"},
+        {"name": "running", "table": "coil", "address": 0, "type": "bool"},
+        {"name": "pressure_bar", "table": "input", "address": 0, "type": "float32", "word_order": "little", "deadband": 0.25}
+      ]
+    }
+  ]
+}
