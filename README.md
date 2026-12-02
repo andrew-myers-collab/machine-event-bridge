@@ -92,18 +92,32 @@ The same contract as `event-relay-go` (`internal/relay/http.go` in that reposito
 
 ## Sample output
 
-The code runs and is tested only in GitHub Actions; the computer where it was written does not allow new compiled programs. The CI job uploads the real demo output as the artifact `demo-output-<os>`. Until that output is copied here, this is the expected shape (ports, timings and counts change per run):
+The code runs and is tested only in GitHub Actions; the computer where it was written does not allow new compiled programs. This is the real demo output from the GitHub Actions run on Linux (ports and retry delays change per run). The CI job also uploads it as the artifact `demo-output-<os>`.
 
 ```
-== sim device DEMO-PRESS-01 at 127.0.0.1:<port>, intake http://127.0.0.1:<port>/events
-== sim device DEMO-PRESS-02 at 127.0.0.1:<port>, intake http://127.0.0.1:<port>/events
-poll 1  DEMO-PRESS-01 cycle_count initial 1200          -> 202
-poll 2  DEMO-PRESS-01 temperature_c 21.5 -> 22.1        -> 503 retry in 104ms -> 202
-poll 4  DEMO-PRESS-01 bad_point 0 -> 1                  -> DEAD HTTP 422 (not retryable)
-poll 8  DEMO-PRESS-01 device offline                    -> 202
-poll 9  DEMO-PRESS-01 device online                     -> 202
+== sim device DEMO-PRESS-01 at 127.0.0.1:38261, intake http://127.0.0.1:42947/events
+== sim device DEMO-PRESS-02 at 127.0.0.1:36429, intake http://127.0.0.1:42947/events
+poll 1  DEMO-PRESS-01 cycle_count initial 1200       -> 202
+poll 1  DEMO-PRESS-01 bad_point initial 0            -> 202
+poll 1  DEMO-PRESS-01 running initial 1              -> 503 retry in 155ms -> 202
+poll 1  DEMO-PRESS-01 temperature_c initial 21.5     -> 202
+poll 1  DEMO-PRESS-02 cycle_count initial 50         -> 503 retry in 121ms -> 202
+poll 1  DEMO-PRESS-02 running initial 0              -> 202
+poll 1  DEMO-PRESS-02 pressure_bar initial 6         -> 503 retry in 136ms -> 202
+poll 2  DEMO-PRESS-01 temperature_c 21.5 -> 22.1     -> 202
+poll 3  DEMO-PRESS-01 cycle_count 1200 -> 1201       -> 503 retry in 134ms -> 202
+poll 3  DEMO-PRESS-02 running 0 -> 1                 -> 202
+poll 4  DEMO-PRESS-01 bad_point 0 -> 1               -> DEAD HTTP 422 (not retryable)
+poll 5  DEMO-PRESS-02 pressure_bar 6 -> 6.5          -> 202
+poll 6  DEMO-PRESS-02 cycle_count 50 -> 51           -> 202
+poll 8  DEMO-PRESS-01 device offline                 -> 503 retry in 142ms -> 202
+poll 9  DEMO-PRESS-01 device online                  -> 202
+poll 9  DEMO-PRESS-01 cycle_count 1201 -> 1210       -> 503 retry in 177ms -> 202
+poll 10 DEMO-PRESS-01 running 1 -> 0                 -> 202
+poll 11 DEMO-PRESS-01 temperature_c 22.1 -> 22.7     -> 503 retry in 119ms -> 202
+poll 12 DEMO-PRESS-02 cycle_count 51 -> 52           -> 202
 == replay: replayed 1, still dead 0
-== polls 12, events <n>, delivered <n>, retries <n>, dead letters <n>
+== polls 12, events 19, delivered 19, retries 7, dead letters 1
 == write requests seen by device: 0
 ```
 
