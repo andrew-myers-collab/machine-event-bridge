@@ -149,3 +149,7 @@ The demo starts two simulated devices and the fake intake on 127.0.0.1. The inta
 - RFC 9110 HTTP Semantics (status code classes).
 
 All data is synthetic. Device names such as `DEMO-PRESS-01` and all values are made up.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
